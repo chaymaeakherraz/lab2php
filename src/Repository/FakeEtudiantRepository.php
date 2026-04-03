@@ -1,0 +1,38 @@
+<?php
+declare(strict_types=1);
+
+namespace App\Repository;
+
+use App\Entity\Etudiant;
+
+final class FakeEtudiantRepository implements EtudiantRepository
+{
+    private array $data = [];
+    private int $autoIncrement = 1;
+
+    public function findAll(): array
+    {
+        return array_values($this->data);
+    }
+
+    public function findById(int $id): ?Etudiant
+    {
+        return $this->data[$id] ?? null;
+    }
+
+    public function save(Etudiant $entity): void
+    {
+        if ($entity->getId() === null) {
+            $entity->setId($this->autoIncrement);
+            $this->data[$this->autoIncrement] = $entity;
+            $this->autoIncrement++;
+        } else {
+            $this->data[$entity->getId()] = $entity;
+        }
+    }
+
+    public function delete(int $id): void
+    {
+        unset($this->data[$id]);
+    }
+}
